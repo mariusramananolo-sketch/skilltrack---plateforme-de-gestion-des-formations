@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --st-bg: #F0F0FA;
+    --st-surface: #FFFFFF;
+    --st-surface-alt: #F7F7FC;
+    --st-accent: #5B5BD6;
+    --st-accent-hover: #4A4AC2;
+    --st-accent-soft: #E7E7FA;
+    --st-indigo-soft: #7777E5;
+    --st-text: #1A1A2E;
+    --st-text-muted: #5A5B75;
+    --st-border: rgba(26, 26, 46, 0.10);
+    --st-success: #43866C;
+    --st-warning: #C28B4D;
+    --st-danger: #B85E65;
+    --st-info: #5C83AD;
+  }
+
+  .dark {
+    --st-bg: #19192D;
+    --st-surface: #292943;
+    --st-surface-alt: #22223A;
+    --st-accent: #8989FF;
+    --st-accent-hover: #9C9CFF;
+    --st-accent-soft: rgba(137, 137, 255, 0.14);
+    --st-indigo-soft: #7777E5;
+    --st-text: #F0F0FA;
+    --st-text-muted: #A9ABC4;
+    --st-border: rgba(240, 240, 250, 0.10);
+    --st-success: #58A587;
+    --st-warning: #D59F62;
+    --st-danger: #CE737A;
+    --st-info: #739BC6;
+  }
+
+  html {
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  body {
+    background-color: var(--st-bg);
+    color: var(--st-text);
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: 1px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(91, 91, 214, 0.25);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(137, 137, 255, 0.25);
+}
+
+/* Print layout for Reports PDF export */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #ffffff !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-container {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
